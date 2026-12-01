@@ -1146,8 +1146,8 @@ def main() -> int:
                    help="Pi arm 1 only: compaction.keepRecentTokens (default: Pi's own, or a quarter of a window too small for it, D99)")
     p.add_argument("--task", choices=TASKS + EXTRA_TASKS)
     p.add_argument("--arm", type=int, choices=[1, 4, 5])
-    p.add_argument("--config", choices=[c for c in needle.config_names() if c.startswith(("a4-", "a5-"))],
-                   help="arm 5 only: a matrix arm, or a5-d64 (a5-Dp, frozen by D64)")
+    p.add_argument("--config", choices=[c for c in needle.config_names() if needle.config(c)["arm"] in (4, 5)],
+                   help="configuration for arm 4 or 5")
     p.add_argument("--out", help="run directory (attempts.json, records/)")
     p.add_argument("--ws-root", help="workspace tree (default: <out>-ws, beside --out)")
     p.add_argument("--reason", help="why this attempt reruns the task (D44.7)")

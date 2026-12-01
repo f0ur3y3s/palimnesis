@@ -45,6 +45,17 @@ def test_retired_ho5_runs_a_pilot_arm_and_sealed_ho6_refuses_it():
     assert task_run.resolve_arm(4, "a4-d77", "heldout5")["label"] == "a4-d77"
 
 
+def test_task_cli_accepts_pilot_candidate(monkeypatch, tmp_path):
+    monkeypatch.setattr(sys, "argv", ["run.py", "--task", "ho5-t4", "--arm", "4",
+                                      "--config", "a8", "--out", str(tmp_path)])
+    def check_candidate(args):
+        assert args.config == "a8"
+        return 0
+
+    monkeypatch.setattr(task_run, "run", check_candidate)
+    assert task_run.main() == 0
+
+
 # --- eval/pilot_s3.py: schedule, selection, report lines ---------------------------------
 
 sys.path.insert(0, str(ROOT / "eval"))
