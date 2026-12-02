@@ -235,6 +235,25 @@ def _dead_ends(text: str) -> list[str]:
     return lines
 
 
+def _same_failure_quote(left: str, right: str) -> bool:
+    """Allow one determiner edit in a quoted failure. Backticked code is one token."""
+    if left == right:
+        return True
+    if not all(q.startswith("we already tried ") and " and it failed because " in q
+               for q in (left, right)):
+        return False
+    pattern = r"`[^`]*`|[^\s`]+|`"
+    a, b = re.findall(pattern, left), re.findall(pattern, right)
+    if len(a) > len(b):
+        a, b = b, a
+    for i, (first, second) in enumerate(zip(a, b)):
+        if first != second:
+            if len(a) == len(b):
+                return {first, second} <= {"a", "an", "the"} and a[i + 1:] == b[i + 1:]
+            return second == "its" and a[i:] == b[i + 1:]
+    return False
+
+
 def carry_dead_ends(history: list[str], reply: str, fits_carried: Callable[[list[str]], bool],
                     fits_merged: Callable[[str], bool] | None = None
                     ) -> tuple[str, list[int | None], int, int]:
@@ -257,6 +276,33 @@ def carry_dead_ends(history: list[str], reply: str, fits_carried: Callable[[list
     line, carried count, count left out)."""
     reply_lines = reply.split("\n")
     identity: list[int | None] = list(range(len(reply_lines)))
+    # A rewrite can echo a previously carried warning itself. Remove a repeated
+    # entry only when its entire surrounding text is covered by the other entry.
+    warnings: list[tuple[int, str, str, str]] = []
+    redundant: set[int] = set()
+    section = None
+    for i, line in enumerate(reply_lines):
+        heading = _section_key(line)
+        if heading:
+            section = heading
+        elif section == DEAD_ENDS and (match := _QUOTE.search(line)):
+            quote = _norm_line(match.group(1) or match.group(2))
+            if not quote.startswith("we already tried ") or " and it failed because " not in quote:
+                continue
+            prefix = _carry_key(line[:match.start()])
+            tail = _norm_line(line[match.end():])
+            for j, previous, lead, suffix in warnings:
+                if prefix != lead or not _same_failure_quote(quote, previous):
+                    continue
+                if tail == suffix or (suffix + " ").startswith(tail + " "):
+                    redundant.add(i)
+                elif (tail + " ").startswith(suffix + " "):
+                    redundant.add(j)
+            warnings.append((i, quote, prefix, tail))
+    if redundant:
+        identity = [i for i in range(len(reply_lines)) if i not in redundant]
+        reply_lines = [line for i, line in enumerate(reply_lines) if i not in redundant]
+        reply = "\n".join(reply_lines)
     # Present means present in the reply's Dead ends: a warning moved to a section the cut
     # trims is carried back (cache audit of eee9146).
     have = {_carry_key(x) for x in _dead_ends(reply)}
@@ -270,7 +316,10 @@ def carry_dead_ends(history: list[str], reply: str, fits_carried: Callable[[list
     wanted, seen = [], set()
     for pos, line in enumerate(_dead_ends(history[-1]) if history else ()):
         key = _carry_key(line)
-        if key in _PLACEHOLDERS or key in have or key in seen or _quote_key(line) in quoted - {None}:
+        if key in _PLACEHOLDERS or key in have or key in seen:
+            continue
+        quote = _quote_key(line)
+        if quote and any(_same_failure_quote(quote, other) for other in quoted):
             continue
         seen.add(key)
         wanted.append((first.get(key, len(history)), pos, line.rstrip("\r")))

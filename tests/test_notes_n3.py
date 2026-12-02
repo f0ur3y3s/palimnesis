@@ -337,3 +337,46 @@ def test_short_quotes_and_unquoted_lines_still_match_whole():
     reply = 'Dead ends\n- the "fast" mode hung'  # a short quote is not a signature
     merged, _, carried, _ = carry_dead_ends([previous], reply, _all)
     assert carried == 1
+
+
+CRATES = ("we already tried giving each household `round()` of its proportional share of the "
+          "crates, and it failed because the rounded shares did not add up to the crates picked: "
+          "three households with equal hours and 10 crates got 3 each and one crate sat unclaimed "
+          "in the barn, and on another day two households were promised 4 each out of 7 crates.")
+WELLS = ("we already tried `sorted(filled)` for the pick-list wells, and it failed because A10 "
+         "landed between A1 and A2 on the pick list, and a technician pulled a tube from the wrong well.")
+
+
+def test_carry_recognizes_the_two_retired_pilot_quote_variants():
+    for earlier, rewritten in [(CRATES, CRATES.replace("its proportional", "proportional")),
+                               (WELLS, WELLS.replace("the wrong well", "a wrong well"))]:
+        history = [f'Dead ends\n- User: "{earlier}"']
+        reply = f'Dead ends\n- User, in their words: "{rewritten}"'
+        merged, _, carried, _ = carry_dead_ends(history, reply, _all)
+        assert (merged, carried) == (reply, 0)
+
+
+def test_similar_warnings_with_different_failures_or_code_are_both_kept():
+    for earlier, rewritten in [(WELLS, WELLS.replace("A10", "A11")),
+                               (WELLS, WELLS.replace("wrong well", "wrong rack")),
+                               (WELLS, WELLS.replace("the pick-list", "a pick-list")
+                                            .replace("the wrong well", "a wrong well")),
+                               (WELLS.replace("sorted(filled)", "run the job"),
+                                WELLS.replace("sorted(filled)", "run a job"))]:
+        history = [f'Dead ends\n- User: "{earlier}"']
+        reply = f'Dead ends\n- User: "{rewritten}"'
+        merged, _, carried, _ = carry_dead_ends(history, reply, _all)
+        assert carried == 1
+        assert earlier in merged and rewritten in merged
+
+
+def test_rewrite_with_two_warning_variants_keeps_the_fuller_entry_and_line_mapping():
+    short = f'- User: "{WELLS}" Sort by row and column.'
+    long = short.replace("the wrong well", "a wrong well") + " The checker failed on A10."
+    for entries, retained in [([short, long], 2), ([long, short], 1)]:
+        merged, origins, _, _ = carry_dead_ends([], "\n".join(["Dead ends", *entries]), _all)
+        assert merged == "Dead ends\n" + long
+        assert origins == [0, retained]
+    distinct = short + " Check B10 separately."
+    reply = "\n".join(["Dead ends", long, distinct])
+    assert carry_dead_ends([], reply, _all)[0] == reply
