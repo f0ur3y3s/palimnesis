@@ -2,6 +2,8 @@
 
 Planned at `45a92e2` on 2026-11-22, from `v1_plan.md` (Phase 8 and the gate table above it), D117.5 and R65–R67. The open decisions (§6) are the user's. Planning never opened ho6 (`eval/tasks/ho6_*`, `eval/needles/heldout6/`) or `captures/`. ho6's size comes from `eval/heldout.py:53` and the hash manifest: **10 tasks, no needles**.
 
+**Status as of 2026-12-01.** `a8` remains the local-use default. D137 is open after two pilots, and further warning-matcher tuning is deferred. Formal release work is paused at S12. If resumed, inventory the heldout7 author work and complete its checks and seal before the S13 rehearsal. S14 confirmation and the Phase 8 tag remain pending. [Pilot results](../../results/phase7.md#r72a-d137-warning-retention-and-notes-length)
+
 ## Core positions
 
 1. **Every `src/` change lands before the Phase 8 freeze commit F8.** The confirmatory runs then bind to the release commit. After F8 only `eval/` and `docs/` may change, as in D115.1, and a defect means a full rerun (D44.8).

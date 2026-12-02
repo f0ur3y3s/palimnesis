@@ -2,6 +2,8 @@
 
 Where each document lives and when to read it. Labels such as `a4-d77`, `ho3`, `R41` or `D78` are explained in [glossary.md](glossary.md).
 
+**Status as of 2026-12-01.** `a8` remains the local-use default. D137 is open after two pilots, and further warning-matcher tuning is deferred. Formal release work is paused at S12. If resumed, inventory the heldout7 author work and complete its checks and seal before the S13 rehearsal. S14 confirmation and the Phase 8 tag remain pending. [Pilot results](results/phase7.md#r72a-d137-warning-retention-and-notes-length)
+
 ## The spec: what is true now
 
 | Document | What it holds | Read it when |

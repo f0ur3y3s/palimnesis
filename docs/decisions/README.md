@@ -10,7 +10,8 @@ Material choices, their reasons and rejected alternatives, newest last. New entr
 | [phase3b.md](phase3b.md) | Phase 3B (D51–D68) |
 | [phase3-acceptance.md](phase3-acceptance.md) | Working notes and Phase 3 acceptance (D69–D79) |
 | [phase4b.md](phase4b.md) | Phase 4B (D80–D104) |
-| [phase4a.md](phase4a.md) | Phase 4A (D105–) |
+| [phase4a.md](phase4a.md) | Phase 4A (D105–D110) |
+| [phase7.md](phase7.md) | Phase 7 and Phase 8 decisions (D111–D137) |
 
 ## Index
 
@@ -153,4 +154,4 @@ Material choices, their reasons and rejected alternatives, newest last. New entr
 | D134 | S11 reviews (protocol, cache audit, paper fidelity): no blockers; capabilities.md updated for D128–D133, contract §3 fork route, replay precedence documented, Messages 413 type, hidden usage source, fork body limits; accounting test added | [phase7.md](phase7.md) |
 | D135 | S10 clean-machine guides: Linux verified on a fresh WSL2 Ubuntu 24.04 (README steps work; suite green after fixing a timing-dependent crash-matrix expectation); Windows Sandbox deferred by the user; README lists git | [phase7.md](phase7.md) |
 | D136 | S12 heldout7 protocol (before authoring): 20 tasks + 30 histories (300 needles, format rule); four authors in parallel worktrees, new domains; author checks incl. both probes on Zeus; independence vs every earlier set (ho4/ho6 sealed); outcome appended after the seal | [phase7.md](phase7.md) |
-| D137 | n3 carry dedupe: a Dead-ends line is present when the reply holds the same ≥20-char quoted span under any lead-in (fixes D126.7); short pilot on retired ho5 before F8; outcome appended | [phase7.md](phase7.md) |
+| D137 | Keep n3 for local use. Both live pilots retained warnings, exceeded the length target and had confirmed duplicates. Further matcher tuning is deferred (R72a). | [phase7.md](phase7.md) |

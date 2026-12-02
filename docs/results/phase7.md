@@ -222,3 +222,18 @@
   - **Full suite at `481aeee`:** 2294 passed, 6 skipped, 2 failed. The two failures were a crash-matrix test whose expectation assumed Windows read timing (D135).
   - **At `79d7e61`** the crash matrix passes 25/25 on Linux.
 - **Windows clean machine:** deferred (D135.2), not verified.
+
+## R72a D137 warning retention and notes length
+
+Both pilots ran on Zeus through OpenCode 2.1.4 and Strata 0.1.58 with Qwen3.8 Flash Next at 32K. Each ran the same three retired ho5 tasks twice, with no missing attempts or reruns. Rehearsals are excluded. Mean length weights each attempt equally after averaging its committed notes versions.
+
+| Live pilot | Coding tasks | Constraints | Warning retained when needed | Mean notes characters | Attempts with confirmed duplicate warnings |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First (`fba0fa7`) | 6/6 | 17/18 | 4/4 | 5,551 | 2/6 |
+| Second (`ae04367`) | 6/6 | 16/18 | 4/4 | 5,648 | 2/6 |
+
+D137 required 4/4 retention, a mean below 5,531 characters, and zero repeated warnings. Both pilots passed retention alone. In each pilot the automatic counter flagged four attempts. Reading the notes in force showed that two flags counted code mentioned in an explanation. The 5,531 reference from R69 includes five development tasks in addition to the six retired-task attempts.
+
+**Replay and attribution.** Holding the first pilot’s 61 rewrites fixed, the revised code retained one quoted warning at the relevant turn in all six archives and averaged 5,488 characters. With fresh model replies, the second pilot repeated warnings in round-two t2 and t4. In both, the first reply put the warning in Requirements and a paraphrase in Dead ends. The carry first added a further copy at t2 version 3 and t4 version 2.
+
+Removing redundant carried text from the second pilot’s archives would reduce the six-attempt mean to 5,577. Removing model-written repetition within Dead ends as well gives 5,566. Consolidating across sections gives 5,516, but can leave the only complete warning in a section subject to trimming. These are offline estimates. The live outcome leaves D137 open. [Decision D137](../decisions/phase7.md#d137-n3-carry-no-longer-duplicates-a-quoted-dead-end-fixes-d1267-before-f8-2026-11-23)

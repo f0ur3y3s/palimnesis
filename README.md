@@ -163,7 +163,7 @@ Prefix each with `uv run`. The inspection commands are read-only and take `--db 
 | `--max-body-bytes BYTES` | 32 MiB | Refuse larger request bodies with 413 `request_too_large`. |
 | `--slot-ceiling SECONDS` | 60 | Mark Strata unhealthy when other work holds its slot this long. |
 
-`--query-policy`, `--excerpt-renderer`, `--addendum`, `--retrieval`, `--notes-format` and `--notes-header` select variants for evaluation. Their defaults are the candidate configuration `a8` (D126): the one the held-out run R41 passed (D43, D78) with notes format n3. Leave them alone.
+`--query-policy`, `--excerpt-renderer`, `--addendum`, `--retrieval`, `--notes-format` and `--notes-header` select variants for evaluation. The default for local use is `a8`, which uses n3 working notes. The held-out benchmark above used its predecessor `a4-d77`. In the latest six-attempt pilot, n3 retained the warning in all four targeted checks. Two attempts still repeated a warning. [R72a](docs/results/phase7.md#r72a-d137-warning-retention-and-notes-length)
 
 ## Where data lives
 

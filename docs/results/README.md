@@ -10,6 +10,8 @@ Measured results, append-only. Each entry names its commit (or "uncommitted" wit
 | [phase3b.md](phase3b.md) | Phase 3B, hidden recall tools (R28–R32) |
 | [phase3-acceptance.md](phase3-acceptance.md) | Working notes and Phase 3 acceptance (R33–R42) |
 | [phase4b.md](phase4b.md) | Phase 4B, harness expansion (R43–R60) |
+| [phase4a.md](phase4a.md) | Phase 4A, pinned state (R61–R63) |
+| [phase7.md](phase7.md) | Phase 7 evaluation and Phase 8 pilots and hardening (R64–R72a) |
 
 ## Index
 
@@ -87,3 +89,4 @@ Measured results, append-only. Each entry names its commit (or "uncommitted" wit
 | R70 | Phase 8 S4 needle instrument on retired heldout5: 3/3 shape probe 145/180 as written → 172/180 under the format rule; flags generators a, c, d and passes b as expected; residual misses in a oversized_read and c superseded (2026-11-23) | [phase7.md](phase7.md) |
 | R71 | Phase 8 S7 crash/kill matrix: 24 matrix tests (new points with a waiting session, 10 boundaries × 2 protocols) and 50/50 random-time kill trials (27 partial → ambiguous_retry, 18 complete → replay, 5 → answered); three recovery defects found and fixed (D131) (2026-11-23) | [phase7.md](phase7.md) |
 | R72 | Phase 8 S10 guides: Linux clean install works as written (fresh WSL2 Ubuntu 24.04); full Linux suite green at 79d7e61; Windows clean machine deferred (2026-11-23) | [phase7.md](phase7.md) |
+| R72a | D137 live pilots and offline attribution. Both retained 4/4 warnings and missed the length and duplicate criteria. | [phase7.md](phase7.md#r72a-d137-warning-retention-and-notes-length) |
